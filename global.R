@@ -98,9 +98,10 @@ pasos_mw <- function(a, b, nombre_a = "A", nombre_b = "B") {
   tie_tbl <- table(df_rangos$valor)
   T_corr  <- sum(tie_tbl^3 - tie_tbl)
 
-  sigma_U <- sqrt(
-    (n1 * n2 / 12) * ((N + 1) - T_corr / (N * (N - 1)))
-  )
+  #sigma_U <- sqrt(
+  #  (n1 * n2 / 12) * ((N + 1) - T_corr / (N * (N - 1)))
+  #)
+  sigma_U <- sqrt((n1 * n2 * (n1 + n2 + 1)) / 12)
 
   z_val   <- (U - mu_U) / sigma_U
   p_valor <- 2 * pnorm(-abs(z_val))

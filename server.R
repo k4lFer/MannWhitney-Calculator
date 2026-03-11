@@ -467,9 +467,11 @@ function(input, output, session) {
       ),
 
       paso(5, "Media y desviación estándar de U (bajo H₀)",
+        #sprintf("μᵤ = n₁·n₂ / 2 = %d·%d / 2<br>
+        #         σᵤ = √[(n₁·n₂/12)·(N+1 − T/(N(N−1)))]",
+        #        ps$n1, ps$n2),
         sprintf("μᵤ = n₁·n₂ / 2 = %d·%d / 2<br>
-                 σᵤ = √[(n₁·n₂/12)·(N+1 − T/(N(N−1)))]",
-                ps$n1, ps$n2),
+           σᵤ = √[(n₁·n₂ · (n₁ + n₂ + 1)) / 12]",ps$n1, ps$n2),
         sprintf("μᵤ = %.1f  |  σᵤ = %.4f", ps$mu_U, ps$sigma_U),
         "T es la suma de correcciones por empates: Σ(tᵢ³ − tᵢ) donde tᵢ es el tamaño de cada grupo de empates"
       ),
